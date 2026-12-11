@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>MY DAY | DAY6 Fan Community</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* COLOR PALETTE */
+    :root {
+      --turquoise: #20c7c9;
+      --turquoise-dark: #119da8;
+      --aqua: #d9fbf8;
+      --sky-blue: #bfe8ff;
+      --deep-blue: #176b9b;
+      --page-bg: #f2fbff;
+    }
+
+    /* DARK MODE COLORS */
+    [data-bs-theme="dark"] {
+      --turquoise: #42d9d2;
+      --turquoise-dark: #25b8c0;
+      --aqua: #153d46;
+      --sky-blue: #173d5b;
+      --deep-blue: #8bdcff;
+      --page-bg: #102b3b;
+    }
+
+    body {
+      background-color: var(--page-bg);
+      transition: 0.3s;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: linear-gradient(90deg, var(--aqua), var(--sky-blue));
+    }
+
+    .navbar-brand {
+      color: var(--deep-blue) !important;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .nav-link {
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-link:hover {
+      color: var(--turquoise-dark) !important;
+    }
+
+    /* GENERAL COLORS */
+    .text-day6 {
+      color: var(--deep-blue) !important;
+    }
+
+    .bg-day6 {
+      background: linear-gradient(135deg, var(--turquoise), var(--deep-blue));
+      color: white;
+    }
+
+    .bg-day6-soft {
+      background: linear-gradient(135deg, var(--aqua), var(--sky-blue));
+    }
+
+    .btn-day6 {
+      background-color: var(--turquoise-dark);
+      border-color: var(--turquoise-dark);
+      color: white;
+    }
+
+    .btn-day6:hover {
+      background-color: var(--deep-blue);
+      border-color: var(--deep-blue);
+      color: white;
+    }
+
+    .btn-outline-day6 {
+      color: var(--deep-blue);
+      border-color: var(--turquoise-dark);
+    }
+
+    .btn-outline-day6:hover,
+    .btn-outline-day6.active {
+      background-color: var(--turquoise-dark);
+      color: white;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      background: linear-gradient(135deg, var(--aqua), var(--sky-blue));
+      padding: 90px 20px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    /* SECTION HEADING */
+    .section-line {
+      width: 60px;
+      height: 4px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--turquoise), var(--deep-blue));
+      margin-top: 12px;
+      margin-bottom: 25px;
+    }
+
+    /* MEMBER PROFILE CARDS */
+    .member-card {
+      border: none;
+      border-radius: 18px;
+      overflow: hidden;
+      transition: 0.3s ease;
+      height: 100%;
+    }
+
+    .member-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 12px 25px rgba(23, 107, 155, 0.18);
+    }
+
+    .member-photo {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      object-position: center;
+      background: linear-gradient(135deg, var(--aqua), var(--sky-blue));
+    }
+
+    .member-role {
+      color: var(--turquoise-dark);
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ALBUM CARDS */
+    .album-card {
+      border: none;
+      border-radius: 15px;
+      transition: 0.3s;
+      height: 100%;
+    }
+
+    .album-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(23, 107, 155, 0.12);
+    }
+
+    /* FAN WALL */
+    .message-card {
+      border: none;
+      border-left: 5px solid var(--turquoise) !important;
+      border-radius: 10px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: linear-gradient(90deg, var(--aqua), var(--sky-blue));
+    }
+
+    /* DARK MODE ADJUSTMENTS */
+    [data-bs-theme="dark"] .hero,
+    [data-bs-theme="dark"] footer {
+      background: linear-gradient(135deg, #153d46, #173d5b);
+    }
+
+    [data-bs-theme="dark"] .member-card,
+    [data-bs-theme="dark"] .album-card,
+    [data-bs-theme="dark"] .message-card {
+      background-color: #193b4d;
+    }
+
+    [data-bs-theme="dark"] .section-bg {
+      background-color: #142f40 !important;
+    }
+
+    [data-bs-theme="dark"] .form-control {
+      background-color: #193b4d;
+      color: white;
+      border-color: #426477;
+    }
+
+    [data-bs-theme="dark"] .form-control::placeholder {
+      color: #b7cbd5;
+    }
+
+    /* RESPONSIVE MEMBER PHOTOS */
+    @media (max-width: 576px) {
+      .member-photo {
+        height: 320px;
+      }
+
+      .hero {
+        padding: 65px 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <nav class="navbar navbar-expand-lg sticky-top shadow-sm">
+
+    <div class="container">
+
+      <a class="navbar-brand" href="#">
+        MY DAY <span class="text-dark">× DAY6</span>
+      </a>
+
+      <button class="navbar-toggler" type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNav"
+        aria-controls="navbarNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation">
+
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+
+          <li class="nav-item">
+            <a class="nav-link" href="#home">Home</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#members">Members</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#discography">Discography</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#fanwall">My Day Wall</a>
+          </li>
+
+          <li class="nav-item mt-2 mt-lg-0">
+            <button class="btn btn-sm btn-day6 rounded-pill px-3"
+              id="themeToggle" type="button">
+              Dark Mode
+            </button>
+          </li>
+
+        </ul>
+
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- HERO SECTION -->
+  <header id="home" class="hero">
+
+    <div class="container">
+
+      <span class="badge bg-day6 rounded-pill px-3 py-2 mb-3">
+        EVERY DAY6, EVERY MY DAY
+      </span>
+
+      <h1 class="display-4 mb-3">
+        Our Unending Pages With DAY6
+      </h1>
+
+      <p class="lead text-body-secondary mx-auto mb-4"
+        style="max-width: 650px;">
+
+        A fan-made community for My Days around the world.
+        Celebrate the music, stories, and memories of Sungjin,
+        Young K, Wonpil, and Dowoon.
+
+      </p>
+
+      <a href="#members" class="btn btn-day6 btn-lg px-4 rounded-pill">
+        Meet the Members
+      </a>
+
+    </div>
+  </header>
+
+
+  <!-- MEMBERS SECTION -->
+  <section id="members" class="container py-5">
+
+    <div class="mb-4">
+
+      <h2 class="fw-bold">Meet the Members</h2>
+
+      <div class="section-line"></div>
+
+      <p class="text-body-secondary">
+        Four talented musicians, one unforgettable band.
+      </p>
+
+    </div>
+
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+
+
+      <!-- SUNGJIN PROFILE -->
+      <div class="col">
+
+        <div class="card member-card shadow-sm">
+
+          <img src="sungjin-profile.jpg"
+            class="member-photo"
+            alt="Sungjin of DAY6"
+            loading="lazy">
+
+          <div class="card-body">
+
+            <p class="member-role mb-1">
+              Leader • Guitar • Vocals
+            </p>
+
+            <h5 class="card-title fw-bold">
+              Sungjin
+            </h5>
+
+            <p class="text-body-secondary small">
+              Known for his distinctive vocal tone and
+              leadership as DAY6's leader.
+            </p>
+
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- YOUNG K PROFILE -->
+      <div class="col">
+
+        <div class="card member-card shadow-sm">
+
+          <img src="youngk-profile.jpg"
+            class="member-photo"
+            alt="Young K of DAY6"
+            loading="lazy">
+
+          <div class="card-body">
+
+            <p class="member-role mb-1">
+              Bass • Vocals • Lyricist
+            </p>
+
+            <h5 class="card-title fw-bold">
+              Young K
+            </h5>
+
+            <p class="text-body-secondary small">
+              A talented bassist, vocalist, and songwriter
+              known for his musical versatility.
+            </p>
+
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- WONPIL PROFILE -->
+      <div class="col">
+
+        <div class="card member-card shadow-sm">
+
+          <img src="wonpil-profile.jpg"
+            class="member-photo"
+            alt="Wonpil of DAY6"
+            loading="lazy">
+
+          <div class="card-body">
+
+            <p class="member-role mb-1">
+              Keyboard • Synth • Vocals
+            </p>
+
+            <h5 class="card-title fw-bold">
+              Wonpil
+            </h5>
+
+            <p class="text-body-secondary small">
+              Adds beautiful melodies through his keyboard
+              performances and expressive vocals.
+            </p>
+
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- DOWOON PROFILE -->
+      <div class="col">
+
+        <div class="card member-card shadow-sm">
+
+          <img src="dowoon-profile.jpg"
+            class="member-photo"
+            alt="Dowoon of DAY6"
+            loading="lazy">
+
+          <div class="card-body">
+
+            <p class="member-role mb-1">
+              Drums • Vocals
+            </p>
+
+            <h5 class="card-title fw-bold">
+              Dowoon
+            </h5>
+
+            <p class="text-body-secondary small">
+              The band's drummer, bringing rhythm and energy
+              to DAY6's music.
+            </p>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- DISCOGRAPHY SECTION -->
+  <section id="discography" class="section-bg bg-body-tertiary">
+
+    <div class="container py-5">
+
+      <h2 class="fw-bold">DAY6 Discography</h2>
+
+      <div class="section-line"></div>
+
+      <p class="text-body-secondary mb-4">
+        Explore some of DAY6's memorable releases.
+      </p>
+
+
+      <!-- FILTER BUTTONS -->
+      <div class="d-flex flex-wrap gap-2 mb-4" id="filterBar">
+
+        <button class="btn btn-outline-day6 rounded-pill active"
+          data-filter="all" type="button">
+          All Eras
+        </button>
+
+        <button class="btn btn-outline-day6 rounded-pill"
+          data-filter="everyday6" type="button">
+          Every DAY6
+        </button>
+
+        <button class="btn btn-outline-day6 rounded-pill"
+          data-filter="book" type="button">
+          The Book of Us
+        </button>
+
+        <button class="btn btn-outline-day6 rounded-pill"
+          data-filter="modern" type="button">
+          Fourever & Beyond
+        </button>
+
+      </div>
+
+
+      <!-- ALBUM CARDS -->
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4"
+        id="albumGrid">
+
+
+        <!-- SUNRISE -->
+        <div class="col album-card" data-era="everyday6">
+
+          <div class="card album-card shadow-sm">
+
+            <div class="card-body">
+
+              <small class="text-body-secondary">
+                2017 • Studio Album
+              </small>
+
+              <h5 class="fw-bold mt-2">
+                SUNRISE
+              </h5>
+
+              <p class="text-body-secondary small">
+                The first full-length album of DAY6,
+                featuring memorable songs from the Every DAY6 project.
+              </p>
+
+              <hr>
+
+              <p class="small text-day6 fw-semibold mb-0">
+                You Were Beautiful • I Smile
+              </p>
+
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- MOONRISE -->
+        <div class="col album-card" data-era="everyday6">
+
+          <div class="card album-card shadow-sm">
+
+            <div class="card-body">
+
+              <small class="text-body-secondary">
+                2017 • Studio Album
+              </small>
+
+              <h5 class="fw-bold mt-2">
+                MOONRISE
+              </h5>
+
+              <p class="text-body-secondary small">
+                The second full-length album, completing
+                the band's monthly release project.
+              </p>
+
+              <hr>
+
+              <p class="small text-day6 fw-semibold mb-0">
+                I Like You • Better Better
+              </p>
+
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- GRAVITY -->
+        <div class="col album-card" data-era="book">
+
+          <div class="card album-card shadow-sm">
+
+            <div class="card-body">
+
+              <small class="text-body-secondary">
+                2019 • Mini Album
+              </small>
+
+              <h5 class="fw-bold mt-2">
+                The Book of Us: Gravity
+              </h5>
+
+              <p class="text-body-secondary small">
+                An energetic release exploring connection,
+                youth, and relationships.
+              </p>
+
+              <hr>
+
+              <p class="small text-day6 fw-semibold mb-0">
+                Time of Our Life • Best Part
+              </p>
+
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- THE DEMON -->
+        <div class="col album-card" data-era="book">
+
+          <div class="card album-card shadow-sm">
+
+            <div class="card-body">
+
+              <small class="text-body-secondary">
+                2020 • Mini Album
+              </small>
+
+              <h5 class="fw-bold mt-2">
+                The Book of Us: The Demon
+              </h5>
+
+              <p class="text-body-secondary small">
+                A meaningful album exploring emotional
+                struggles and personal experiences.
+              </p>
+
+              <hr>
+
+              <p class="small text-day6 fw-semibold mb-0">
+                Zombie • Love me or Leave me
+              </p>
+
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- FOUREVER -->
+        <div class="col album-card" data-era="modern">
+
+          <div class="card album-card shadow-sm">
+
+            <div class="card-body">
+
+              <small class="text-body-secondary">
+                2024 • Mini Album
+              </small>
+
+              <h5 class="fw-bold mt-2">
+                Fourever
+              </h5>
+
+              <p class="text-body-secondary small">
+                A four-member DAY6 release celebrating
+                the band's continuing musical journey.
+              </p>
+
+              <hr>
+
+              <p class="small text-day6 fw-semibold mb-0">
+                Welcome to the Show • HAPPY
+              </p>
+
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- BAND AID -->
+        <div class="col album-card" data-era="modern">
+
+          <div class="card album-card shadow-sm">
+
+            <div class="card-body">
+
+              <small class="text-body-secondary">
+                2024 • Mini Album
+              </small>
+
+              <h5 class="fw-bold mt-2">
+                Band Aid
+              </h5>
+
+              <p class="text-body-secondary small">
+                A release continuing DAY6's signature
+                band sound and energetic performances.
+              </p>
+
+              <hr>
+
+              <p class="small text-day6 fw-semibold mb-0">
+                Melt Down • Monster
+              </p>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- MY DAY WALL -->
+  <section id="fanwall" class="container py-5">
+
+    <div class="text-center mb-4">
+
+      <h2 class="fw-bold">My Day Wall</h2>
+
+      <div class="section-line mx-auto"></div>
+
+      <p class="text-body-secondary">
+        Share your love and appreciation for DAY6!
+      </p>
+
+    </div>
+
+
+    <div class="row justify-content-center">
+
+      <div class="col-lg-7">
+
+        <!-- FAN NOTE FORM -->
+        <form id="fanNoteForm" class="card shadow-sm">
+
+          <div class="card-body p-4">
+
+            <div class="mb-3">
+
+              <label for="fanName" class="form-label fw-semibold">
+                Your Name / Nickname
+              </label>
+
+              <input type="text"
+                class="form-control"
+                id="fanName"
+                placeholder="Enter your nickname"
+                maxlength="40"
+                required>
+
+            </div>
+
+
+            <div class="mb-3">
+
+              <label for="fanMessage" class="form-label fw-semibold">
+                Your Message
+              </label>
+
+              <textarea class="form-control"
+                id="fanMessage"
+                rows="4"
+                maxlength="300"
+                placeholder="Write your message here..."
+                required></textarea>
+
+            </div>
+
+
+            <button type="submit" class="btn btn-day6 fw-semibold">
+              Post Fan Note
+            </button>
+
+            <p class="small text-body-secondary mt-2 mb-0">
+              This is a front-end demo. Messages are not permanently saved.
+            </p>
+
+          </div>
+
+        </form>
+
+
+        <!-- FAN NOTES WILL APPEAR HERE -->
+        <div id="fanNotes" class="mt-4 d-grid gap-3"
+          aria-live="polite"></div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="py-4 text-center">
+
+    <div class="container">
+
+      <h5 class="fw-bold text-day6">
+        MY DAY × DAY6
+      </h5>
+
+      <p class="small text-body-secondary mb-1">
+        Made with love by a My Day, for My Days.
+      </p>
+
+      <p class="small text-body-secondary mb-0">
+        Fan-made website. Not affiliated with DAY6 or JYP Entertainment.
+      </p>
+
+      <p class="small text-body-secondary mb-0"> 
+        All rights Reserved. &copy; 2026 MY DAY X FAN COMMUNITY. 
+      </p>
+
+    </div>
+
+  </footer>
+
+
+  <!-- BOOTSTRAP JAVASCRIPT -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+  <!-- CUSTOM JAVASCRIPT -->
+  <script>
+
+    // DARK MODE TOGGLE
+
+    const themeToggle = document.getElementById("themeToggle");
+
+    themeToggle.addEventListener("click", function () {
+
+      const html = document.documentElement;
+
+      const currentTheme = html.getAttribute("data-bs-theme");
+
+      const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+      html.setAttribute("data-bs-theme", newTheme);
+
+      themeToggle.textContent =
+        newTheme === "dark" ? "Light Mode" : "Dark Mode";
+
+    });
+
+
+
+    // DISCOGRAPHY FILTER
+
+    const filterButtons = document.querySelectorAll("[data-filter]");
+
+    const albumCards = document.querySelectorAll("#albumGrid > .album-card");
+
+    filterButtons.forEach(function (button) {
+
+      button.addEventListener("click", function () {
+
+        const selectedEra = button.dataset.filter;
+
+        filterButtons.forEach(function (item) {
+          item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        albumCards.forEach(function (card) {
+
+          const cardEra = card.dataset.era;
+
+          if (selectedEra === "all" || selectedEra === cardEra) {
+            card.classList.remove("d-none");
+          } else {
+            card.classList.add("d-none");
+          }
+
+        });
+
+      });
+
+    });
+
+
+
+    // FAN NOTE FORM
+
+    const fanNoteForm = document.getElementById("fanNoteForm");
+
+    const fanNotes = document.getElementById("fanNotes");
+
+    fanNoteForm.addEventListener("submit", function (event) {
+
+      event.preventDefault();
+
+      const fanName = document.getElementById("fanName").value.trim();
+
+      const fanMessage = document.getElementById("fanMessage").value.trim();
+
+      if (!fanName || !fanMessage) {
+        return;
+      }
+
+
+      // CREATE NOTE CARD
+
+      const noteCard = document.createElement("div");
+
+      noteCard.className = "card message-card shadow-sm";
+
+
+      // CREATE CARD BODY
+
+      const cardBody = document.createElement("div");
+
+      cardBody.className = "card-body";
+
+
+      // CREATE NAME
+
+      const nameHeading = document.createElement("h6");
+
+      nameHeading.className = "fw-bold text-day6";
+
+      nameHeading.textContent = fanName;
+
+
+      // CREATE MESSAGE
+
+      const messageParagraph = document.createElement("p");
+
+      messageParagraph.className = "mb-0";
+
+      messageParagraph.textContent = fanMessage;
+
+
+      // ADD ELEMENTS
+
+      cardBody.appendChild(nameHeading);
+
+      cardBody.appendChild(messageParagraph);
+
+      noteCard.appendChild(cardBody);
+
+      fanNotes.prepend(noteCard);
+
+
+      // RESET FORM
+
+      fanNoteForm.reset();
+
+    });
+
+  </script>
+
+</body>
+</html>
